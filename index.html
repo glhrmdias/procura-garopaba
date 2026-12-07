@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROCURA GAROPABA — Guia Editorial & Serviços</title>
+  <meta name="description" content="Guia completo e curado de Garopaba - SC: restaurantes, farmácias 24h, hospedagem, supermercados, postos, praias e emergências." />
+  <meta name="theme-color" content="#0F3D3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body id="top">
+  <!-- Top Architectural Navigation -->
+  <nav class="navbar" aria-label="Navegação principal">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="brand-wordmark">PROCURA GAROPABA</span>
+        <span class="brand-tag">SC • BRASIL</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#explorar" class="nav-link" data-i18n="navExplore">Explorar</a>
+        <a href="#indicacoes" class="nav-link" data-i18n="navCurated">Indicações</a>
+        <button type="button" class="nav-link nav-link-btn" id="openEmergencyBtn" data-i18n="emergencyBtn">Emergência 24h</button>
+      </div>
+
+      <div class="nav-controls">
+        <button type="button" class="nav-saved-btn" id="favoritesFilter" aria-pressed="false" title="Meu Roteiro">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span class="nav-saved-label" data-i18n="filterFavorites">Meu Roteiro</span>
+          <span class="fav-count" id="favCount">0</span>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn active" data-lang="pt">PT</button>
+          <button type="button" class="lang-btn" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+          <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Editorial Coastal Hero -->
+  <header class="hero">
+    <div class="hero-media" aria-hidden="true"></div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="container hero-inner">
+      <div class="hero-eyebrow">
+        <span class="live-indicator">
+          <span class="pulse-dot"></span>
+          <span id="liveClock">Garopaba • Agora</span>
+        </span>
+        <span class="eyebrow-sep">•</span>
+        <span id="openNowSummary"></span>
+      </div>
+
+      <h1 class="hero-title" data-i18n="heroTitle">
+        Tudo o que você precisa em <em>Garopaba</em>, em um só lugar.
+      </h1>
+      <p class="hero-subtitle" data-i18n="heroSubtitle">
+        Guia essencial para turistas: restaurantes, farmácias 24h, hospedagem, supermercados, postos e praias com horários em tempo real.
+      </p>
+
+      <!-- Unified Concierge Search Bar -->
+      <form class="concierge-bar" id="searchForm" role="search">
+        <div class="concierge-field concierge-search">
+          <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="concierge-input"
+            placeholder="Buscar lanche, saúde, farmácia 24h, bairro, praia..."
+            data-i18n-placeholder="searchPlaceholder"
+            autocomplete="off"
+          />
+          <button type="button" class="clear-search" id="clearSearchBtn" aria-label="Limpar busca" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="concierge-divider"></div>
+
+        <div class="concierge-field concierge-select-wrap">
+          <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <select id="neighborhoodFilter" class="concierge-select" aria-label="Filtrar por bairro">
+            <option value="all" data-i18n="allNeighborhoods">Todos os bairros</option>
+          </select>
+        </div>
+
+        <div class="concierge-divider"></div>
+
+        <div class="concierge-toggles">
+          <button type="button" class="toggle-pill" id="openNowFilter" aria-pressed="false">
+            <span class="status-dot open"></span>
+            <span data-i18n="filterOpenNow">Aberto agora</span>
+          </button>
+          <button type="button" class="toggle-pill" id="is24hFilter" aria-pressed="false" data-i18n="filter24h">
+            24h
+          </button>
+          <button type="submit" class="concierge-submit" data-i18n="searchBtn">
+            Buscar
+          </button>
+        </div>
+      </form>
+
+      <!-- Popular Quick Search Chips -->
+      <div class="search-suggestions" aria-label="Buscas populares">
+        <span class="suggestions-label" data-i18n="popularLabel">Populares:</span>
+        <button type="button" class="suggestion-chip" data-query="lanche">Lanche</button>
+        <button type="button" class="suggestion-chip" data-query="saúde">Saúde</button>
+        <button type="button" class="suggestion-chip" data-query="frutos do mar">Frutos do mar</button>
+        <button type="button" class="suggestion-chip" data-query="pizzaria">Pizzaria</button>
+        <button type="button" class="suggestion-chip" data-query="supermercado">Supermercado</button>
+        <button type="button" class="suggestion-chip" data-query="pousada">Pousada</button>
+        <button type="button" class="suggestion-chip" data-query="carro elétrico">Carro elétrico</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container main-content" id="explorar">
+    <!-- Category Tabs -->
+    <nav class="category-bar" aria-label="Categorias">
+      <div class="category-scroll" id="categoryList"></div>
+    </nav>
+
+    <!-- Editorial Curated Picks -->
+    <section class="curated-section" id="indicacoes" aria-labelledby="curatedHeading">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" data-i18n="curatedKicker">Seleção Editorial</span>
+          <h2 id="curatedHeading" class="section-title" data-i18n="curatedTitle">Indicações para quem chegou agora</h2>
+        </div>
+        <p class="section-desc" data-i18n="curatedDesc">Filtros rápidos pensados para resolver o que você precisa na cidade.</p>
+      </div>
+      <div class="curated-grid" id="curatedGrid"></div>
+    </section>
+
+    <!-- Directory Results -->
+    <section class="results-section" aria-live="polite">
+      <div class="results-toolbar">
+        <div class="results-meta">
+          <h2 class="results-heading" id="activeCategoryHeading">Todos os locais</h2>
+          <span class="results-count" id="resultsCount"></span>
+        </div>
+
+        <div class="results-actions">
+          <button type="button" class="reset-all-btn" id="resetFiltersBtn" hidden data-i18n="resetFilters">
+            Limpar filtros
+          </button>
+          <div class="sort-wrap">
+            <select id="sortSelect" class="sort-select" aria-label="Ordenar resultados">
+              <option value="featured" data-i18n="sortFeatured">Destaques & Abertos</option>
+              <option value="rating" data-i18n="sortRating">Melhor avaliados</option>
+              <option value="reviews" data-i18n="sortReviews">Mais populares</option>
+              <option value="name" data-i18n="sortName">Ordem alfabética</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Search & External Hub Banner -->
+      <div class="live-banner" id="liveSearchBanner" hidden>
+        <div class="live-banner-status" id="liveBannerStatus"></div>
+        <div class="external-hub" id="externalHub"></div>
+      </div>
+
+      <!-- Places Grid -->
+      <div class="places-grid" id="placesGrid"></div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState" hidden>
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <h3 data-i18n="emptyTitle">Nenhum local encontrado</h3>
+        <p data-i18n="emptyDesc">Tente buscar por outro termo ou remova alguns filtros para ver mais opções em Garopaba.</p>
+        <button type="button" class="btn-primary" id="emptyResetBtn" data-i18n="resetFilters">Limpar filtros</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Architectural Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">PROCURA GAROPABA</span>
+        <p class="footer-note" data-i18n="footerNote">
+          Guia turístico independente de Garopaba - SC. Confirme horários especiais em feriados diretamente com o estabelecimento.
+        </p>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-link" id="footerEmergencyBtn" data-i18n="emergencyBtn">Emergência 24h</button>
+        <a href="#top" class="footer-link" data-i18n="backToTop">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Place Detail Modal -->
+  <div class="modal-backdrop" id="placeModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closePlaceModal" aria-label="Fechar detalhes">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Emergency & Tips Modal -->
+  <div class="modal-backdrop" id="emergencyModal" hidden role="dialog" aria-modal="true" aria-labelledby="emergencyTitle">
+    <div class="modal-card modal-compact">
+      <button type="button" class="modal-close" id="closeEmergencyModal" aria-label="Fechar guia de emergência">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <span class="section-kicker" data-i18n="emergencyKicker">Plantão & Utilidade Pública</span>
+      <h2 id="emergencyTitle" class="modal-heading" data-i18n="emergencyModalTitle">Emergência & Serviços 24h em Garopaba</h2>
+      <p class="modal-sub" data-i18n="emergencyModalSub">Salve estes contatos úteis durante sua estadia:</p>
+
+      <div class="emergency-list">
+        <a href="tel:192" class="emergency-item urgent">
+          <div>
+            <strong>SAMU — Ambulância</strong>
+            <span data-i18n="emergSamu">Urgências médicas</span>
+          </div>
+          <span class="emerg-number">192</span>
+        </a>
+        <a href="tel:193" class="emergency-item urgent">
+          <div>
+            <strong>Corpo de Bombeiros</strong>
+            <span data-i18n="emergFire">Resgate, mar e incêndios • Rod. Jovino Piucco, 1187</span>
+          </div>
+          <span class="emerg-number">193</span>
+        </a>
+        <a href="tel:190" class="emergency-item urgent">
+          <div>
+            <strong>Polícia Militar</strong>
+            <span data-i18n="emergPolice">Segurança e ocorrências</span>
+          </div>
+          <span class="emerg-number">190</span>
+        </a>
+        <a href="tel:+554832548102" class="emergency-item">
+          <div>
+            <strong>Pronto Atendimento 24h (GPA)</strong>
+            <span>R. Marques Guimarães, s/n — Centro</span>
+          </div>
+          <span class="emerg-number">(48) 3254-8102</span>
+        </a>
+        <a href="tel:+558006429001" class="emergency-item">
+          <div>
+            <strong>Panvel Farmácias (24 horas)</strong>
+            <span>R. Pref. João Orestes de Araújo, 601 — Centro</span>
+          </div>
+          <span class="emerg-number">0800 642 9001</span>
+        </a>
+        <a href="tel:+554833541030" class="emergency-item">
+          <div>
+            <strong>Posto Lagoa Petropaba (24 horas)</strong>
+            <span>R. Francisco Pacheco de Souza, 735 — Ferraz</span>
+          </div>
+          <span class="emerg-number">(48) 3354-1030</span>
+        </a>
+      </div>
+
+      <div class="tips-box">
+        <h3 data-i18n="touristTipsTitle">Dicas rápidas para turistas</h3>
+        <ul>
+          <li data-i18n="tip1"><strong>Centro vs. Praias:</strong> A maioria das farmácias, bancos e supermercados fica no Centro e na Av. João Orestes de Araújo.</li>
+          <li data-i18n="tip2"><strong>Carro elétrico:</strong> Há estação de carregamento 24h no Posto Ipiranga / Nestor Conveniências (Centro).</li>
+          <li data-i18n="tip3"><strong>Praias com menos comércio:</strong> Ouvidor e Praia da Preguiça têm pouca estrutura — leve água e lanche.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/search-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

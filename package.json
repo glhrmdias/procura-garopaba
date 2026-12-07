@@ -1,0 +1,8 @@
+{
+  "name": "procura-garopaba",
+  "version": "1.0.0",
+  "description": "Guia turístico e buscador em tempo real de Garopaba - SC",
+  "scripts": {
+    "start": "python3 server.py"
+  }
+}
